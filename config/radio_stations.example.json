@@ -1,0 +1,86 @@
+[
+  {
+    "id": "rp_main",
+    "name": "Radio Paradise",
+    "subtitle": "Eclectic Mix",
+    "stream_url": "https://stream.radioparadise.com/aac-128",
+    "default_mime": "audio/aac"
+  },
+  {
+    "id": "rp_mellow",
+    "name": "RP Mellow Mix",
+    "subtitle": "Chill & Acoustic",
+    "stream_url": "https://stream.radioparadise.com/mellow-128",
+    "default_mime": "audio/aac"
+  },
+  {
+    "id": "rp_rock",
+    "name": "RP Rock Mix",
+    "subtitle": "Classic & Modern Rock",
+    "stream_url": "https://stream.radioparadise.com/rock-128",
+    "default_mime": "audio/aac"
+  },
+  {
+    "id": "soma_groove",
+    "name": "SomaFM Groove Salad",
+    "subtitle": "Ambient / Downtempo",
+    "stream_url": "https://ice1.somafm.com/groovesalad-128-mp3",
+    "default_mime": "audio/mpeg"
+  },
+  {
+    "id": "soma_lush",
+    "name": "SomaFM Lush",
+    "subtitle": "Mellow Vocals",
+    "stream_url": "https://ice1.somafm.com/lush-128-mp3",
+    "default_mime": "audio/mpeg"
+  },
+  {
+    "id": "soma_drone",
+    "name": "SomaFM Drone Zone",
+    "subtitle": "Atmospheric Ambient",
+    "stream_url": "https://ice1.somafm.com/dronezone-128-mp3",
+    "default_mime": "audio/mpeg"
+  },
+  {
+    "id": "soma_indie",
+    "name": "SomaFM Indie Pop",
+    "subtitle": "Indie Pop Rocks!",
+    "stream_url": "https://ice1.somafm.com/indiepop-128-mp3",
+    "default_mime": "audio/mpeg"
+  },
+  {
+    "id": "soma_defcon",
+    "name": "SomaFM DEF CON",
+    "subtitle": "Electronic / Focus",
+    "stream_url": "https://ice1.somafm.com/defcon-128-mp3",
+    "default_mime": "audio/mpeg"
+  },
+  {
+    "id": "swiss_jazz",
+    "name": "Radio Swiss Jazz",
+    "subtitle": "Jazz · Soul · Blues",
+    "stream_url": "https://stream.srg-ssr.ch/m/rsj/mp3_128",
+    "default_mime": "audio/mpeg"
+  },
+  {
+    "id": "swiss_classic",
+    "name": "Radio Swiss Classic",
+    "subtitle": "Classical Music",
+    "stream_url": "https://stream.srg-ssr.ch/m/rsc_de/mp3_128",
+    "default_mime": "audio/mpeg"
+  },
+  {
+    "id": "swiss_pop",
+    "name": "Radio Swiss Pop",
+    "subtitle": "Pop Classics",
+    "stream_url": "https://stream.srg-ssr.ch/m/rsp/mp3_128",
+    "default_mime": "audio/mpeg"
+  },
+  {
+    "id": "fip",
+    "name": "FIP Radio",
+    "subtitle": "Radio France · Eclectic",
+    "stream_url": "https://icecast.radiofrance.fr/fip-midfi.mp3",
+    "default_mime": "audio/mpeg"
+  }
+]

@@ -1,0 +1,1516 @@
+/*
+ * UniPad OS Stylesheet — Ultra-Clean iOS 5.1.1 (WebKit 534.46) Console
+ *
+ * Rules enforced by tests/frontend/test_es5_compatibility.py:
+ * - No CSS Grid (display: grid)
+ * - No modern Flexbox (display: flex / inline-flex / gap)
+ * - No CSS Custom Properties (var(--...))
+ * - No @supports or backdrop-filter
+ * - Target: 1024x768 landscape iPad 1 touch console
+ */
+
+* {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: rgba(0, 111, 255, 0.25);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background-color: #0b0f17;
+  color: #e6edf7;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.35;
+  -webkit-text-size-adjust: 100%;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+#app-shell {
+  width: 100%;
+  min-height: 100%;
+}
+
+.radio-audio-host {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+#workspace {
+  width: 100%;
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 8px 10px;
+}
+
+body.protect-fullscreen #workspace {
+  padding: 4px 8px;
+}
+
+.view-panel {
+  display: none;
+}
+
+.view-active {
+  display: block;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  height: 42px;
+  line-height: 40px;
+  padding: 0 18px;
+  margin-left: 6px;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  -webkit-border-radius: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.btn-compact {
+  height: 38px;
+  line-height: 36px;
+  padding: 0 15px;
+  margin-left: 6px;
+  font-size: 14px;
+}
+
+.btn-primary {
+  background-color: #006fff;
+  border-color: #368dff;
+  color: #ffffff;
+}
+
+.btn-primary:active {
+  background-color: #0057cc;
+}
+
+.btn-secondary {
+  background-color: #1c283a;
+  border-color: #30435e;
+  color: #dce7f5;
+}
+
+.btn-secondary:active {
+  background-color: #26364e;
+}
+
+.btn-danger {
+  background-color: #7f1d1d;
+  border-color: #b91c1c;
+  color: #ffffff;
+}
+
+.btn-danger:active {
+  background-color: #991b1b;
+}
+
+.btn-help-icon {
+  padding: 0 13px;
+  font-size: 16px;
+}
+
+/* Help & System Instructions View */
+.help-layout {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.help-col {
+  display: table-cell;
+  width: 50%;
+  vertical-align: top;
+}
+
+.help-col-left {
+  padding-right: 6px;
+}
+
+.help-col-right {
+  padding-left: 6px;
+}
+
+.help-card {
+  margin-bottom: 10px;
+  padding: 14px 16px;
+}
+
+.help-stat-row {
+  display: table;
+  width: 100%;
+  padding: 6px 0;
+  border-bottom: 1px solid #1d293b;
+  font-size: 14px;
+}
+
+.help-stat-last {
+  border-bottom: none;
+}
+
+.help-stat-k {
+  display: table-cell;
+  color: #9cb0c9;
+  font-weight: bold;
+}
+
+.help-stat-v {
+  display: table-cell;
+  text-align: right;
+  color: #f8fafc;
+  font-weight: bold;
+}
+
+.help-item {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #cbd5e1;
+  margin-bottom: 10px;
+}
+
+.help-item-last {
+  margin-bottom: 0;
+}
+
+.help-item strong {
+  color: #f8fafc;
+}
+
+.help-item code {
+  font-family: Menlo, Courier, monospace;
+  font-size: 12px;
+  color: #7cb6ff;
+}
+
+.help-cmd-label {
+  font-size: 12px;
+  color: #9cb0c9;
+  margin-bottom: 4px;
+  margin-top: 8px;
+}
+
+.help-code {
+  padding: 7px 10px;
+  background-color: #080c13;
+  border: 1px solid #22324a;
+  -webkit-border-radius: 6px;
+  border-radius: 6px;
+  font-family: Menlo, Courier, monospace;
+  font-size: 12px;
+  color: #93c5fd;
+  word-wrap: break-word;
+}
+
+/* Dashboard View — Edge-to-Edge 2x2 Live Camera Grid */
+.dash-grid {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.dash-row {
+  display: table-row;
+}
+
+.dash-cell {
+  display: table-cell;
+  width: 50%;
+  vertical-align: top;
+  padding-bottom: 10px;
+}
+
+.dash-cell-left {
+  padding-right: 5px;
+}
+
+.dash-cell-right {
+  padding-left: 5px;
+}
+
+.dash-cam-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background-color: #141d2b;
+  border: 1px solid #263850;
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+  padding: 0;
+  overflow: hidden;
+  color: #e6edf7;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  cursor: pointer;
+}
+
+.dash-cam-card:active {
+  border-color: #3b82f6;
+  background-color: #1c283b;
+}
+
+.dash-cam-thumb-box {
+  display: table;
+  width: 100%;
+  height: 276px;
+  background-color: #05070b;
+  text-align: center;
+  overflow: hidden;
+}
+
+.dash-cam-thumb-cell {
+  display: table-cell;
+  vertical-align: middle;
+  text-align: center;
+}
+
+.dash-cam-thumb {
+  display: block;
+  margin: 0 auto;
+  width: 100%;
+  height: auto;
+  border: 0;
+}
+
+.dash-cam-caption {
+  display: table;
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border-top: 1px solid #223044;
+  background-color: #111824;
+}
+
+.dash-cam-cap-left {
+  display: table-cell;
+  vertical-align: middle;
+}
+
+.cam-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  -webkit-border-radius: 5px;
+  border-radius: 5px;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.cam-dot-online {
+  background-color: #22c55e;
+}
+
+.cam-dot-offline {
+  background-color: #ef4444;
+}
+
+.dash-cam-name {
+  display: inline;
+  font-size: 16px;
+  font-weight: bold;
+  color: #f8fafc;
+  vertical-align: middle;
+}
+
+.card {
+  background-color: #111824;
+  border: 1px solid #263850;
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+/* 4th Tile: Calm Clock + Compact Weather + Mini Radio Pill + Clean Buttons */
+.dash-clock-card {
+  display: table;
+  width: 100%;
+  height: 314px;
+  text-align: center;
+}
+
+.dash-clock-inner {
+  display: table-cell;
+  vertical-align: middle;
+  text-align: center;
+}
+
+.dash-clock-big {
+  font-size: 62px;
+  font-weight: bold;
+  line-height: 1.04;
+  letter-spacing: 2px;
+  color: #f8fafc;
+  margin-bottom: 6px;
+}
+
+.dash-date-big {
+  font-size: 17px;
+  color: #9cb0c9;
+  margin-bottom: 14px;
+}
+
+.dash-weather-strip {
+  display: inline-block;
+  padding: 6px 14px;
+  margin-bottom: 12px;
+  background-color: #162234;
+  border: 1px solid #283c58;
+  -webkit-border-radius: 16px;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #cfe3ff;
+  cursor: pointer;
+}
+
+.dash-weather-strip:active {
+  background-color: #1e314d;
+}
+
+.dash-w-icon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+  margin-right: 4px;
+  border: 0;
+}
+
+.dash-w-sep {
+  display: inline-block;
+  margin: 0 8px;
+  color: #5b7290;
+}
+
+.dash-radio-pill {
+  display: inline-block;
+  padding: 5px 12px;
+  margin-bottom: 12px;
+  background-color: #102a1d;
+  border: 1px solid #1f5c39;
+  -webkit-border-radius: 16px;
+  border-radius: 16px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #7ee2a8;
+}
+
+.dash-radio-stop {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 9px;
+  background-color: #7f1d1d;
+  border: 1px solid #b91c1c;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.dash-tile-actions {
+  margin-top: 6px;
+}
+
+.dash-tile-actions .btn {
+  margin-left: 4px;
+  margin-right: 4px;
+}
+
+.dash-empty-card {
+  text-align: center;
+  padding: 48px 20px;
+}
+
+/* Fullscreen Camera Stage */
+.cam-stage-card {
+  background-color: #111824;
+  border: 1px solid #253449;
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.cam-stage-header {
+  display: table;
+  width: 100%;
+  height: 32px;
+  padding: 0 14px;
+  background-color: #0e1420;
+  border-bottom: 1px solid #1f2c3f;
+}
+
+.cam-stage-left-cell {
+  display: table-cell;
+  vertical-align: middle;
+  text-align: left;
+}
+
+.cam-stage-clock-cell {
+  display: table-cell;
+  vertical-align: middle;
+  text-align: right;
+}
+
+.playback-pill {
+  display: inline-block;
+  padding: 2px 9px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.4px;
+  color: #dbeafe;
+  background-color: #163056;
+  border: 1px solid #2b62b0;
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+  margin-right: 6px;
+}
+
+.zoom-reset-btn {
+  display: inline-block;
+  padding: 2px 10px;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: #006fff;
+  border: 1px solid #368dff;
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.cam-fs-clock {
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  color: #f8fafc;
+}
+
+.cam-viewport {
+  position: relative;
+  background-color: #05070b;
+  height: 562px;
+  width: 100%;
+  text-align: center;
+  display: table;
+  overflow: hidden;
+}
+
+.cam-viewport-inner {
+  display: table-cell;
+  vertical-align: middle;
+  text-align: center;
+  padding: 24px;
+}
+
+.cam-empty-hidden {
+  display: none;
+}
+
+.cam-snapshot-img {
+  display: block;
+  margin: 0 auto;
+  width: 100%;
+  height: auto;
+  max-width: 1004px;
+  border: 0;
+  -webkit-transform-origin: center center;
+  transform-origin: center center;
+}
+
+.cam-img-hidden {
+  display: none;
+}
+
+.cam-hls-video {
+  display: block;
+  margin: 0 auto;
+  width: 1004px;
+  height: 562px;
+  max-width: 100%;
+  background-color: #000000;
+  -webkit-transform-origin: center center;
+  transform-origin: center center;
+}
+
+.cam-video-hidden {
+  display: none;
+}
+
+.cam-live-toast {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 280px;
+  margin-left: -140px;
+  padding: 6px 14px;
+  background-color: #111824;
+  background-color: rgba(11, 15, 23, 0.88);
+  border: 1px solid #2f6db8;
+  -webkit-border-radius: 16px;
+  border-radius: 16px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #e6edf7;
+  text-align: center;
+  z-index: 30;
+}
+
+.cam-swipe-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 54px;
+  z-index: 25;
+  background-color: rgba(0, 0, 0, 0.001);
+}
+
+.cam-controls-bar {
+  display: table;
+  width: 100%;
+  padding: 7px 12px;
+  background-color: #111824;
+  border-top: 1px solid #223044;
+}
+
+.cam-controls-left {
+  display: table-cell;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.cam-controls-right {
+  display: table-cell;
+  vertical-align: middle;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.fs-cam-btn {
+  display: inline-block;
+  height: 38px;
+  line-height: 36px;
+  padding: 0 14px;
+  margin-right: 6px;
+  background-color: #182232;
+  border: 1px solid #2c3d56;
+  color: #b8c8dc;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  -webkit-border-radius: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.fs-cam-btn-active {
+  background-color: #006fff;
+  border-color: #368dff;
+  color: #ffffff;
+}
+
+.placeholder-heading {
+  font-size: 21px;
+  font-weight: bold;
+  color: #f8fafc;
+  margin-bottom: 8px;
+}
+
+.placeholder-text {
+  max-width: 520px;
+  margin: 0 auto 12px auto;
+  font-size: 14px;
+  color: #9cb0c9;
+}
+
+.ctrl-hidden {
+  display: none !important;
+}
+
+/* History & Playback Panel */
+.history-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  background-color: #0b1019;
+  padding: 12px 14px;
+  text-align: left;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.history-jump-bar {
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #223044;
+  white-space: nowrap;
+}
+
+.history-jump-label {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: bold;
+  color: #9cb0c9;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.jump-btn,
+.step-btn {
+  display: inline-block;
+  height: 36px;
+  line-height: 34px;
+  padding: 0 12px;
+  margin-right: 6px;
+  background-color: #182232;
+  border: 1px solid #2c3d56;
+  color: #dce7f5;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+  -webkit-border-radius: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.jump-btn:active,
+.step-btn:active {
+  background-color: #006fff;
+  border-color: #368dff;
+  color: #ffffff;
+}
+
+.step-btn {
+  height: 38px;
+  line-height: 36px;
+  margin-left: 4px;
+  margin-right: 2px;
+}
+
+.history-status {
+  font-size: 13px;
+  color: #8fa3bd;
+  margin-bottom: 10px;
+}
+
+.history-events-grid {
+  width: 100%;
+}
+
+.event-card {
+  display: inline-block;
+  width: 18.8%;
+  margin-right: 1.45%;
+  margin-bottom: 10px;
+  padding: 0;
+  vertical-align: top;
+  text-align: left;
+  background-color: #141d2b;
+  border: 1px solid #263850;
+  -webkit-border-radius: 8px;
+  border-radius: 8px;
+  overflow: hidden;
+  color: #e6edf7;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  cursor: pointer;
+}
+
+.event-card-last {
+  margin-right: 0;
+}
+
+.event-card:active {
+  border-color: #3b82f6;
+  background-color: #1c283b;
+}
+
+.event-thumb-box {
+  width: 100%;
+  height: 182px;
+  background-color: #05070b;
+  overflow: hidden;
+  text-align: center;
+}
+
+.event-thumb-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+}
+
+.event-meta {
+  display: table;
+  width: 100%;
+  padding: 6px 7px;
+  background-color: #111824;
+  border-top: 1px solid #223044;
+}
+
+.event-time {
+  display: table-cell;
+  font-size: 12px;
+  font-weight: bold;
+  color: #f8fafc;
+}
+
+.event-label {
+  display: table-cell;
+  text-align: right;
+  font-size: 11px;
+  color: #7cb6ff;
+  font-weight: bold;
+}
+
+/* Shared Subview Header (Weather & Radio) */
+.subview-header {
+  display: table;
+  width: 100%;
+  height: 48px;
+  margin-bottom: 10px;
+  padding: 0 12px;
+  background-color: #111824;
+  border: 1px solid #263850;
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+}
+
+.subview-header-left {
+  display: table-cell;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.subview-header-right {
+  display: table-cell;
+  vertical-align: middle;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.subview-title {
+  display: inline-block;
+  font-size: 20px;
+  font-weight: bold;
+  color: #f8fafc;
+  margin-right: 14px;
+  vertical-align: middle;
+}
+
+.subview-clock {
+  display: inline-block;
+  font-size: 15px;
+  font-weight: bold;
+  color: #cbd5e1;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.loc-tab-btn {
+  display: inline-block;
+  height: 34px;
+  line-height: 32px;
+  padding: 0 14px;
+  margin-right: 6px;
+  background-color: #182232;
+  border: 1px solid #2c3d56;
+  color: #b8c8dc;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+  -webkit-border-radius: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.loc-tab-active {
+  background-color: #006fff;
+  border-color: #368dff;
+  color: #ffffff;
+}
+
+.weather-search-form {
+  display: inline-block;
+  margin: 0 0 0 6px;
+  vertical-align: middle;
+}
+
+.weather-search-input {
+  display: inline-block;
+  width: 175px;
+  height: 34px;
+  padding: 0 10px;
+  margin-right: 4px;
+  background-color: #0b0f17;
+  border: 1px solid #304563;
+  -webkit-border-radius: 8px;
+  border-radius: 8px;
+  color: #f8fafc;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  vertical-align: middle;
+  -webkit-user-select: text;
+  -webkit-appearance: none;
+}
+
+.weather-search-btn {
+  margin-right: 0;
+  padding: 0 12px;
+}
+
+.weather-search-msg {
+  margin-bottom: 8px;
+  padding: 7px 12px;
+  background-color: #162234;
+  border: 1px solid #2b4466;
+  -webkit-border-radius: 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #cfe3ff;
+}
+
+/* Weather View + Live ARSO Radar */
+.weather-layout {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.weather-col-left {
+  display: table-cell;
+  width: 47%;
+  vertical-align: top;
+  padding-right: 6px;
+}
+
+.weather-col-right {
+  display: table-cell;
+  width: 53%;
+  vertical-align: top;
+  padding-left: 6px;
+}
+
+.weather-now-card {
+  margin-bottom: 10px;
+  padding: 13px 16px;
+}
+
+.weather-now-top {
+  display: table;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.weather-now-left {
+  display: table-cell;
+  vertical-align: middle;
+}
+
+.weather-now-right {
+  display: table-cell;
+  vertical-align: middle;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.weather-icon-lg {
+  display: inline-block;
+  width: 62px;
+  height: 62px;
+  vertical-align: middle;
+  margin-right: 8px;
+  border: 0;
+}
+
+.weather-loc-name {
+  font-size: 20px;
+  font-weight: bold;
+  color: #f8fafc;
+}
+
+.weather-loc-elev {
+  font-size: 12px;
+  color: #7cb6ff;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.weather-cond-text {
+  font-size: 16px;
+  color: #cbd5e1;
+}
+
+.weather-temp-big {
+  display: inline-block;
+  font-size: 54px;
+  font-weight: bold;
+  line-height: 1;
+  color: #f8fafc;
+  vertical-align: middle;
+}
+
+.weather-stats-row {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  padding-top: 10px;
+  border-top: 1px solid #223044;
+}
+
+.weather-stat-cell {
+  display: table-cell;
+  text-align: center;
+}
+
+.weather-stat-lbl {
+  font-size: 11px;
+  color: #8fa3bd;
+  margin-bottom: 2px;
+}
+
+.weather-stat-val {
+  font-size: 14px;
+  font-weight: bold;
+  color: #f1f5f9;
+}
+
+.weather-card-title {
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.4px;
+  color: #7cb6ff;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.weather-hourly-card {
+  margin-bottom: 10px;
+  padding: 12px 14px;
+}
+
+.weather-hourly-row {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.hourly-slot {
+  display: table-cell;
+  text-align: center;
+  padding: 4px 2px;
+  border-right: 1px solid #1e2b3d;
+  vertical-align: middle;
+}
+
+.hourly-slot-last {
+  border-right: none;
+}
+
+.hourly-time {
+  font-size: 12px;
+  color: #9cb0c9;
+  margin-bottom: 3px;
+}
+
+.hourly-icon {
+  display: block;
+  width: 30px;
+  height: 30px;
+  margin: 0 auto 3px auto;
+  border: 0;
+}
+
+.hourly-temp {
+  font-size: 16px;
+  font-weight: bold;
+  color: #f8fafc;
+  margin-bottom: 2px;
+}
+
+.hourly-rain {
+  font-size: 11px;
+  color: #60a5fa;
+  font-weight: bold;
+}
+
+.weather-daily-card {
+  padding: 10px 12px;
+}
+
+.daily-row {
+  display: table;
+  width: 100%;
+  padding: 7px 8px;
+  border: 1px solid transparent;
+  border-bottom: 1px solid #1d293b;
+  background-color: transparent;
+  color: #e6edf7;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.daily-row-last {
+  border-bottom-color: transparent;
+}
+
+.daily-row:active {
+  background-color: #19263a;
+}
+
+.daily-row-active {
+  background-color: #0f2c59;
+  border-color: #2f6db8;
+  -webkit-border-radius: 7px;
+  border-radius: 7px;
+}
+
+.daily-day {
+  display: table-cell;
+  width: 26%;
+  vertical-align: middle;
+  font-weight: bold;
+  color: #f1f5f9;
+}
+
+.daily-icon-cell {
+  display: table-cell;
+  width: 10%;
+  vertical-align: middle;
+  text-align: center;
+}
+
+.daily-icon {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+  border: 0;
+}
+
+.daily-cond {
+  display: table-cell;
+  width: 30%;
+  vertical-align: middle;
+  color: #9cb0c9;
+  font-size: 13px;
+}
+
+.daily-rain {
+  display: table-cell;
+  width: 14%;
+  vertical-align: middle;
+  text-align: right;
+  font-size: 12px;
+  color: #60a5fa;
+  font-weight: bold;
+}
+
+.daily-temps {
+  display: table-cell;
+  width: 20%;
+  vertical-align: middle;
+  text-align: right;
+  font-weight: bold;
+  color: #f8fafc;
+}
+
+.radar-card {
+  padding: 11px 13px;
+  margin-bottom: 10px;
+}
+
+.radar-card-header {
+  display: table;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.radar-title-cell {
+  display: table-cell;
+  vertical-align: middle;
+  margin-bottom: 0;
+}
+
+.radar-updated {
+  display: table-cell;
+  vertical-align: middle;
+  text-align: right;
+  font-size: 12px;
+  color: #8fa3bd;
+  white-space: nowrap;
+}
+
+/* Tightly proportioned container matching ARSO radar 821x660 (1.244:1) */
+.radar-img-wrap {
+  width: 100%;
+  background-color: #06090f;
+  border: 1px solid #1f2d42;
+  -webkit-border-radius: 8px;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.arso-radar-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+}
+
+/* Side-by-side Location Comparison below Radar */
+.weather-compare-row {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.compare-cell {
+  display: table-cell;
+  width: 50%;
+  vertical-align: top;
+}
+
+.compare-cell-left {
+  padding-right: 5px;
+}
+
+.compare-cell-right {
+  padding-left: 5px;
+}
+
+.compare-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  background-color: #111824;
+  border: 1px solid #263850;
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+  color: #e6edf7;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  cursor: pointer;
+}
+
+.compare-card-active {
+  background-color: #0f2445;
+  border-color: #368dff;
+}
+
+.compare-top {
+  display: table;
+  width: 100%;
+  margin-bottom: 6px;
+}
+
+.compare-title-col {
+  display: table-cell;
+  vertical-align: middle;
+}
+
+.compare-name {
+  display: block;
+  font-size: 15px;
+  font-weight: bold;
+  color: #f8fafc;
+}
+
+.compare-elev {
+  display: block;
+  font-size: 11px;
+  color: #7cb6ff;
+  font-weight: bold;
+}
+
+.compare-temp-col {
+  display: table-cell;
+  vertical-align: middle;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.compare-icon {
+  display: inline-block;
+  width: 38px;
+  height: 38px;
+  vertical-align: middle;
+  margin-right: 6px;
+  border: 0;
+}
+
+.compare-temp {
+  display: inline-block;
+  font-size: 28px;
+  font-weight: bold;
+  color: #f8fafc;
+  vertical-align: middle;
+}
+
+.compare-sub {
+  font-size: 12px;
+  color: #9cb0c9;
+}
+
+/* Fullscreen ARSO Radar Overlay */
+.radar-fs-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  background-color: #05070b;
+  padding: 6px 10px;
+}
+
+.radar-fs-header {
+  display: table;
+  width: 100%;
+  height: 46px;
+  padding: 0 10px;
+  background-color: #111824;
+  border: 1px solid #263850;
+  -webkit-border-radius: 8px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+}
+
+.radar-fs-header-left {
+  display: table-cell;
+  vertical-align: middle;
+}
+
+.radar-fs-header-right {
+  display: table-cell;
+  vertical-align: middle;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.radar-fs-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #f8fafc;
+}
+
+.radar-fs-body {
+  display: table;
+  width: 100%;
+  height: 604px;
+  background-color: #05070b;
+  text-align: center;
+  cursor: pointer;
+}
+
+.radar-fs-cell {
+  display: table-cell;
+  vertical-align: middle;
+  text-align: center;
+}
+
+.arso-radar-fs-img {
+  display: inline-block;
+  width: auto;
+  height: 600px;
+  max-width: 100%;
+  border: 0;
+}
+
+/* Radio View */
+.radio-now-card {
+  margin-bottom: 12px;
+  padding: 14px 18px;
+}
+
+.radio-now-row {
+  display: table;
+  width: 100%;
+}
+
+.radio-now-info {
+  display: table-cell;
+  vertical-align: middle;
+}
+
+.radio-now-actions {
+  display: table-cell;
+  vertical-align: middle;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.radio-now-eyebrow {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.9px;
+  color: #7cb6ff;
+  margin-bottom: 3px;
+}
+
+.radio-now-playing {
+  color: #4ade80;
+}
+
+.radio-now-name {
+  font-size: 24px;
+  font-weight: bold;
+  color: #f8fafc;
+  margin-bottom: 2px;
+}
+
+.radio-now-sub {
+  font-size: 13px;
+  color: #9cb0c9;
+}
+
+.radio-grid {
+  width: 100%;
+}
+
+.radio-station-card {
+  display: inline-block;
+  width: 32.3%;
+  height: 112px;
+  margin-right: 1.5%;
+  margin-bottom: 12px;
+  padding: 16px 18px;
+  vertical-align: top;
+  text-align: left;
+  background-color: #141d2b;
+  border: 1px solid #263850;
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+  color: #e6edf7;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  cursor: pointer;
+}
+
+.radio-station-last {
+  margin-right: 0;
+}
+
+.radio-station-card:active {
+  background-color: #1d2b40;
+  border-color: #3b82f6;
+}
+
+.radio-station-active {
+  background-color: #0f2c59;
+  border-color: #368dff;
+}
+
+.radio-st-name {
+  display: block;
+  font-size: 20px;
+  font-weight: bold;
+  color: #f8fafc;
+  margin-bottom: 5px;
+}
+
+.radio-st-sub {
+  display: block;
+  font-size: 13px;
+  color: #9cb0c9;
+  margin-bottom: 8px;
+}
+
+.radio-st-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: bold;
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+  background-color: #1b283b;
+  color: #8fa3bd;
+}
+
+.radio-station-active .radio-st-badge {
+  background-color: #15803d;
+  color: #ffffff;
+}
+
+/* Home Screen Standalone Mode (1024x748 full display, zero bottom gap) */
+body.standalone-app #workspace {
+  padding: 8px 10px 0 10px;
+}
+
+body.standalone-app.protect-fullscreen #workspace {
+  padding: 4px 8px;
+}
+
+body.standalone-app .dash-cell {
+  padding-bottom: 10px;
+}
+
+body.standalone-app .dash-cam-thumb-box {
+  height: 318px;
+}
+
+body.standalone-app .dash-cam-caption {
+  height: 42px;
+}
+
+body.standalone-app .dash-clock-card {
+  height: 362px;
+}
+
+body.standalone-app .cam-stage-header {
+  height: 36px;
+}
+
+body.standalone-app .cam-fs-clock {
+  font-size: 16px;
+}
+
+body.standalone-app .cam-viewport {
+  height: 644px;
+}
+
+body.standalone-app .cam-hls-video {
+  width: 1004px;
+  height: 642px;
+}
+
+body.standalone-app .cam-controls-bar {
+  padding: 9px 12px;
+}
+
+body.standalone-app .radar-fs-body {
+  height: 684px;
+}
+
+body.standalone-app .arso-radar-fs-img {
+  height: 680px;
+}
+
+body.standalone-app .compare-card {
+  padding: 16px 14px;
+}
+
+body.standalone-app .radio-station-card {
+  height: 126px;
+}

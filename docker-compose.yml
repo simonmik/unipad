@@ -1,0 +1,15 @@
+services:
+  unipad:
+    build: .
+    container_name: unipad
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "${UNIPAD_PORT:-8080}:8080"
+    volumes:
+      # Optional: mount custom config/cameras.json and config/radio_stations.json
+      - ./config:/app/config:ro
+    tmpfs:
+      - /app/hls_output:size=128m,mode=1777

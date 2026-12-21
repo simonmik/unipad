@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>UniPad</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="UniPad">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="apple-touch-icon-precomposed" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/unipad.css?v=1.0">
+</head>
+<body>
+  <div id="app-shell">
+    <!-- Persistent Audio Element (never display:none so radio keeps playing on Dashboard & Weather) -->
+    <div id="radio-audio-host" class="radio-audio-host">
+      <audio id="radio-audio" preload="none"></audio>
+    </div>
+
+    <div id="workspace">
+      <!-- VIEW 1 (DEFAULT): 2x2 LIVE CAMERA DASHBOARD -->
+      <div class="view-panel view-active" id="view-dashboard">
+        <div class="dash-grid" id="dash-cam-grid">
+          <div class="card dash-empty-card">
+            <div class="placeholder-heading" id="dash-init-title">Connecting to Cameras...</div>
+            <p class="placeholder-text" id="dash-init-desc">Loading live camera feeds from local server.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 2: FULLSCREEN CAMERA VIEW -->
+      <div class="view-panel" id="view-camera">
+        <div class="cam-stage-card">
+          <div class="cam-stage-header">
+            <div class="cam-stage-left-cell">
+              <span class="playback-pill ctrl-hidden" id="stage-playback-pill">PLAYBACK</span>
+              <button type="button" class="zoom-reset-btn ctrl-hidden" id="btn-zoom-reset">1.0&times; &middot; Reset</button>
+            </div>
+            <div class="cam-stage-clock-cell">
+              <span class="cam-fs-clock" id="stage-fs-clock">--:--</span>
+            </div>
+          </div>
+
+          <div class="cam-viewport" id="cam-viewport">
+            <div class="cam-viewport-inner" id="cam-empty-state">
+              <div class="placeholder-heading" id="protect-state-title">Loading Camera...</div>
+              <p class="placeholder-text" id="protect-state-desc">Connecting to camera...</p>
+            </div>
+            <img id="cam-snapshot-img" class="cam-snapshot-img cam-img-hidden" alt="Camera Live">
+            <video id="cam-hls-video" class="cam-hls-video cam-video-hidden" controls="controls" webkit-playsinline="webkit-playsinline" x-webkit-airplay="allow" width="1004" height="565"></video>
+            <div id="cam-live-toast" class="cam-live-toast ctrl-hidden">Loading...</div>
+            <div id="cam-swipe-overlay" class="cam-swipe-overlay ctrl-hidden"></div>
+
+            <!-- History & Time-Jump Overlay (UniFi Protect only) -->
+            <div id="cam-history-panel" class="history-panel ctrl-hidden">
+              <div class="history-jump-bar">
+                <span class="history-jump-label" id="history-jump-label">Jump back:</span>
+                <button type="button" class="jump-btn" data-jump-min="5">&minus;5m</button>
+                <button type="button" class="jump-btn" data-jump-min="15">&minus;15m</button>
+                <button type="button" class="jump-btn" data-jump-min="30">&minus;30m</button>
+                <button type="button" class="jump-btn" data-jump-min="60">&minus;1h</button>
+                <button type="button" class="jump-btn" data-jump-min="180">&minus;3h</button>
+                <button type="button" class="jump-btn" data-jump-min="360">&minus;6h</button>
+              </div>
+              <div class="history-status" id="history-status-msg">Loading recent events...</div>
+              <div class="history-events-grid" id="history-events-grid"></div>
+            </div>
+          </div>
+
+          <!-- Fullscreen Bottom Bar -->
+          <div class="cam-controls-bar" id="cam-fs-dock">
+            <div class="cam-controls-left">
+              <span id="fs-camera-buttons"></span>
+              <span id="fs-playback-step" class="ctrl-hidden">
+                <button type="button" class="step-btn" id="btn-pb-prev">&lsaquo; &minus;1m</button>
+                <button type="button" class="step-btn" id="btn-pb-next">+1m &rsaquo;</button>
+              </span>
+            </div>
+            <div class="cam-controls-right">
+              <button type="button" class="btn btn-secondary btn-compact" id="btn-fs-history">History</button>
+              <button type="button" class="btn btn-primary btn-compact ctrl-hidden" id="btn-fs-live">Live</button>
+              <button type="button" class="btn btn-secondary btn-compact" id="btn-fs-refresh">Refresh</button>
+              <button type="button" class="btn btn-primary btn-compact" id="btn-fs-dashboard">Dashboard</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 3: WEATHER & OPTIONAL LIVE RADAR -->
+      <div class="view-panel" id="view-weather">
+        <div class="subview-header">
+          <div class="subview-header-left">
+            <span class="subview-title" id="weather-view-title">Weather</span>
+            <span id="weather-loc-tabs"></span>
+            <form id="weather-search-form" class="weather-search-form">
+              <input type="text" id="weather-search-input" class="weather-search-input" placeholder="Search city..." maxlength="50" autocomplete="off" autocorrect="off">
+              <button type="submit" class="loc-tab-btn weather-search-btn" id="btn-weather-search">Search</button>
+            </form>
+          </div>
+          <div class="subview-header-right">
+            <span class="subview-clock" id="weather-clock">--:--</span>
+            <button type="button" class="btn btn-secondary btn-compact" id="btn-weather-refresh">Refresh</button>
+            <button type="button" class="btn btn-primary btn-compact" id="btn-weather-dashboard">Dashboard</button>
+          </div>
+        </div>
+
+        <div id="weather-search-msg" class="weather-search-msg ctrl-hidden"></div>
+
+        <div class="weather-layout">
+          <div class="weather-col-left">
+            <div class="card weather-now-card">
+              <div class="weather-now-top">
+                <div class="weather-now-left">
+                  <div class="weather-loc-name" id="w-loc-name">--</div>
+                  <div class="weather-loc-elev" id="w-loc-elev"></div>
+                  <div class="weather-cond-text" id="w-cond">Loading...</div>
+                </div>
+                <div class="weather-now-right">
+                  <img id="w-main-icon" class="weather-icon-lg" src="/assets/weather/cloud.png" alt="Weather">
+                  <span class="weather-temp-big" id="w-temp">--&deg;</span>
+                </div>
+              </div>
+              <div class="weather-stats-row">
+                <div class="weather-stat-cell">
+                  <div class="weather-stat-lbl" id="lbl-feels">Feels like</div>
+                  <div class="weather-stat-val" id="w-feels">--&deg;</div>
+                </div>
+                <div class="weather-stat-cell">
+                  <div class="weather-stat-lbl" id="lbl-wind">Wind</div>
+                  <div class="weather-stat-val" id="w-wind">-- km/h</div>
+                </div>
+                <div class="weather-stat-cell">
+                  <div class="weather-stat-lbl" id="lbl-hum">Humidity</div>
+                  <div class="weather-stat-val" id="w-hum">--%</div>
+                </div>
+                <div class="weather-stat-cell">
+                  <div class="weather-stat-lbl" id="lbl-prec">Precip.</div>
+                  <div class="weather-stat-val" id="w-prec">-- mm</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card weather-hourly-card">
+              <div class="weather-card-title" id="w-hourly-title">Next hours</div>
+              <div class="weather-hourly-row" id="w-hourly-row"></div>
+            </div>
+
+            <div class="card weather-daily-card">
+              <div class="weather-card-title" id="w-daily-title">5-day forecast &middot; tap a day for hourly</div>
+              <div id="w-daily-list"></div>
+            </div>
+          </div>
+
+          <div class="weather-col-right">
+            <div class="card radar-card ctrl-hidden" id="radar-card">
+              <div class="radar-card-header">
+                <span class="weather-card-title radar-title-cell" id="radar-card-title">Live Radar &middot; tap for fullscreen</span>
+                <span class="radar-updated" id="w-updated"></span>
+              </div>
+              <div class="radar-img-wrap" id="radar-open-trigger">
+                <img id="radar-img" class="arso-radar-img" alt="Precipitation Radar">
+              </div>
+            </div>
+
+            <div class="weather-compare-row" id="w-compare-row"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FULLSCREEN RADAR MODAL -->
+      <div id="radar-fullscreen-modal" class="radar-fs-modal ctrl-hidden">
+        <div class="radar-fs-header">
+          <div class="radar-fs-header-left">
+            <span class="radar-fs-title" id="radar-fs-title">Live Precipitation Radar</span>
+          </div>
+          <div class="radar-fs-header-right">
+            <span class="subview-clock" id="radar-fs-clock">--:--</span>
+            <button type="button" class="btn btn-secondary btn-compact" id="btn-radar-fs-refresh">Refresh</button>
+            <button type="button" class="btn btn-primary btn-compact" id="btn-radar-fs-close">Close</button>
+          </div>
+        </div>
+        <div class="radar-fs-body" id="radar-fs-body">
+          <div class="radar-fs-cell">
+            <img id="radar-fs-img" class="arso-radar-fs-img" alt="Fullscreen Radar">
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 4: INTERNET RADIO -->
+      <div class="view-panel" id="view-radio">
+        <div class="subview-header">
+          <div class="subview-header-left">
+            <span class="subview-title" id="radio-view-title">Internet Radio</span>
+          </div>
+          <div class="subview-header-right">
+            <span class="subview-clock" id="radio-clock">--:--</span>
+            <button type="button" class="btn btn-primary btn-compact" id="btn-radio-dashboard">Dashboard</button>
+          </div>
+        </div>
+
+        <div class="card radio-now-card">
+          <div class="radio-now-row">
+            <div class="radio-now-info">
+              <div class="radio-now-eyebrow" id="radio-status-eyebrow">READY</div>
+              <div class="radio-now-name" id="radio-now-name">Choose a radio station</div>
+              <div class="radio-now-sub" id="radio-now-sub">Radio keeps playing in the background on the camera dashboard.</div>
+            </div>
+            <div class="radio-now-actions">
+              <button type="button" class="btn btn-danger btn-compact ctrl-hidden" id="btn-radio-stop">Stop</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="radio-grid" id="radio-stations-grid"></div>
+      </div>
+
+      <!-- VIEW 5: DYNAMIC HELP & LIVE SYSTEM STATUS (ZERO PERSONAL DATA) -->
+      <div class="view-panel" id="view-help">
+        <div class="subview-header">
+          <div class="subview-header-left">
+            <span class="subview-title" id="help-view-title">UniPad &middot; Help &amp; System Status</span>
+          </div>
+          <div class="subview-header-right">
+            <span class="subview-clock" id="help-clock">--:--</span>
+            <button type="button" class="btn btn-secondary btn-compact" id="btn-help-refresh">Refresh Status</button>
+            <button type="button" class="btn btn-primary btn-compact" id="btn-help-dashboard">Dashboard</button>
+          </div>
+        </div>
+
+        <div class="help-layout">
+          <div class="help-col help-col-left">
+            <div class="card help-card">
+              <div class="weather-card-title" id="help-status-heading">Live Server Status</div>
+              <div class="help-stat-row">
+                <span class="help-stat-k" id="help-k-server">Server URL</span>
+                <span class="help-stat-v" id="help-server-val">--</span>
+              </div>
+              <div class="help-stat-row">
+                <span class="help-stat-k" id="help-k-backend">Backend Status</span>
+                <span class="help-stat-v" id="help-backend-val">--</span>
+              </div>
+              <div class="help-stat-row">
+                <span class="help-stat-k" id="help-k-cameras">Camera Source</span>
+                <span class="help-stat-v" id="help-cameras-val">--</span>
+              </div>
+              <div class="help-stat-row">
+                <span class="help-stat-k" id="help-k-ffmpeg">FFmpeg Engine</span>
+                <span class="help-stat-v" id="help-ffmpeg-val">--</span>
+              </div>
+              <div class="help-stat-row">
+                <span class="help-stat-k" id="help-k-allowlist">IP Allowlist</span>
+                <span class="help-stat-v" id="help-allowlist-val">--</span>
+              </div>
+              <div class="help-stat-row help-stat-last">
+                <span class="help-stat-k" id="help-k-uptime">Uptime</span>
+                <span class="help-stat-v" id="help-uptime-val">--</span>
+              </div>
+            </div>
+
+            <div class="card help-card">
+              <div class="weather-card-title" id="help-lang-heading">Interface Language</div>
+              <div>
+                <button type="button" class="loc-tab-btn" id="btn-lang-en">English (EN)</button>
+                <button type="button" class="loc-tab-btn" id="btn-lang-sl">Slovenščina (SL)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="help-col help-col-right">
+            <div class="card help-card">
+              <div class="weather-card-title" id="help-req-heading">What Must Be Running</div>
+              <div class="help-item">
+                <strong id="help-req-1-title">1. UniPad Server (Docker / Mac / Linux)</strong><br>
+                <span id="help-req-1-body">Keep the local server running on your home network.</span>
+              </div>
+              <div class="help-item">
+                <strong id="help-req-2-title">2. Camera Source (UniFi Protect or RTSP)</strong><br>
+                <span id="help-req-2-body">Ensure cameras are online with RTSP/RTSPS enabled and configured in .env or config/cameras.json.</span>
+              </div>
+              <div class="help-item help-item-last">
+                <strong id="help-req-3-title">3. Optional IP Restriction</strong><br>
+                <span id="help-req-3-body">Set UNIPAD_ALLOWED_IPS in .env to restrict access strictly to your iPad's fixed LAN IP.</span>
+              </div>
+            </div>
+
+            <div class="card help-card">
+              <div class="weather-card-title" id="help-gestures-heading">Touch Controls</div>
+              <div class="help-item" id="help-g-cam">Cameras: tap for fullscreen, swipe left/right to switch, pinch or double-tap to zoom.</div>
+              <div class="help-item" id="help-g-weather">Weather: tap any day for hourly forecast, search any city, tap radar for fullscreen.</div>
+              <div class="help-item help-item-last" id="help-g-radio">Radio: tap a station to play in the background while viewing cameras.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/i18n.js?v=1.0"></script>
+  <script src="/js/app.js?v=1.0"></script>
+</body>
+</html>

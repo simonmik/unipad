@@ -1,0 +1,20 @@
+[
+  {
+    "id": "cam_front",
+    "name": "Front Entrance",
+    "model": "RTSP Camera",
+    "rtsp_url": "rtsp://viewer:password@192.0.2.20:554/stream2"
+  },
+  {
+    "id": "cam_driveway",
+    "name": "Driveway",
+    "model": "RTSP Camera",
+    "rtsp_url": "rtsp://viewer:password@192.0.2.21:554/stream2"
+  },
+  {
+    "id": "cam_garden",
+    "name": "Back Garden",
+    "model": "RTSP Camera",
+    "rtsp_url": "rtsp://viewer:password@192.0.2.22:554/stream2"
+  }
+]

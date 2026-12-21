@@ -1,0 +1,25 @@
+[project]
+name = "unipad"
+version = "1.0.0"
+description = "Turn legacy iPads (iOS 5.1.1+) into a local UniFi Protect / RTSP camera monitor, weather + radar console, and internet radio."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "aiohttp>=3.11.0,<4.0.0",
+    "fastapi>=0.115.0,<1.0.0",
+    "pydantic>=2.10.0,<3.0.0",
+    "pydantic-settings>=2.7.0,<3.0.0",
+    "uiprotect>=7.0.0,<26.0.0",
+    "uvicorn>=0.34.0,<1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx>=0.28.0,<1.0.0",
+    "pytest>=8.3.0,<10.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

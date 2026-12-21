@@ -1,0 +1,19 @@
+# Secrets & personal configuration
+.env
+.env.*
+!.env.example
+config/cameras.json
+config/radio_stations.json
+
+# Runtime transcoding outputs
+hls_output/
+
+# Python / tooling caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.DS_Store
+*.log
