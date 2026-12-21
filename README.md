@@ -4,6 +4,18 @@
 
 No App Store. No jailbreak required. No cloud accounts. One lightweight local server (Docker, macOS, Linux, or Raspberry Pi) does all modern TLS/HTTPS, camera proxying, and H.264 Baseline transcoding so even an original **2010 iPad 1st Generation (A4, 256 MB RAM, iOS 5.1.1)** runs smoothly over plain LAN HTTP.
 
+## Screenshots (Captured on a Real 2010 iPad 1 — iOS 5.1.1)
+
+| 2×2 Live Camera Dashboard *(feeds blurred for privacy)* | Weather, Icons & Live Precipitation Radar |
+| :---: | :---: |
+| ![UniPad Live Camera Dashboard](docs/screenshots/dashboard.png) | ![UniPad Weather and Radar](docs/screenshots/weather.png) |
+
+| Internet Radio *(plays in background on Dashboard)* | iPad 1 Home Screen Web App |
+| :---: | :---: |
+| ![UniPad Internet Radio](docs/screenshots/radio.png) | ![UniPad Home Screen](docs/screenshots/homescreen.png) |
+
+*(Shown with the built-in Slovenian locale; English `en` is the default and switchable live from the `?` Help panel.)*
+
 ---
 
 ## Features
