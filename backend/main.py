@@ -9,7 +9,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, Request, Response
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 
 from backend.api.cameras import router as cameras_router
@@ -168,8 +168,12 @@ def create_app(
         path = request.url.path
         if path != "/api/docs":
             response.headers["Content-Security-Policy"] = STRICT_CSP
-        if path.startswith("/api/") or path == "/" or path.startswith("/css/") or path.startswith("/js/"):
+        if path.startswith("/api/") or path == "/app.appcache":
             response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate"
+            response.headers["Pragma"] = "no-cache"
+            response.headers["Expires"] = "0"
+        elif path == "/" or path.startswith("/css/") or path.startswith("/js/"):
+            response.headers["Cache-Control"] = "no-cache, must-revalidate"
             response.headers["Pragma"] = "no-cache"
             response.headers["Expires"] = "0"
         return response
@@ -187,6 +191,44 @@ def create_app(
             app.mount(f"/{mount_name}", StaticFiles(directory=str(directory)), name=mount_name)
 
     index_file: Path = FRONTEND_DIR / "views" / "index.html"
+    css_file: Path = FRONTEND_DIR / "css" / "unipad.css"
+    js_file: Path = FRONTEND_DIR / "js" / "app.js"
+    i18n_file: Path = FRONTEND_DIR / "js" / "i18n.js"
+
+    @app.get("/app.appcache", include_in_schema=False)
+    def serve_appcache() -> Response:
+        """HTML5 Application Cache manifest for iOS 5.1.1 offline shell support."""
+        mtimes = []
+        for p in (index_file, css_file, js_file, i18n_file):
+            if p.is_file():
+                mtimes.append(str(int(p.stat().st_mtime)))
+        rev = "-".join(mtimes) or "1"
+        manifest = "\n".join(
+            [
+                "CACHE MANIFEST",
+                f"# UniPad offline shell rev-{rev}",
+                "",
+                "CACHE:",
+                "/",
+                "/css/unipad.css?v=1.2",
+                "/js/i18n.js?v=1.2",
+                "/js/app.js?v=1.2",
+                "/assets/icons/offline.png",
+                "/assets/icons/refresh-white.png",
+                "/assets/icons/weather.png",
+                "/assets/icons/radio.png",
+                "/assets/icons/refresh.png",
+                "/assets/icons/help.png",
+                "/assets/icons/grid.png",
+                "/assets/icons/camera.png",
+                "/assets/weather/cloud.png?v=1.1",
+                "",
+                "NETWORK:",
+                "*",
+                "",
+            ]
+        )
+        return PlainTextResponse(content=manifest, media_type="text/cache-manifest; charset=utf-8")
 
     @app.get("/", include_in_schema=False)
     def serve_ui() -> Response:

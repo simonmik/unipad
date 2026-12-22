@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" manifest="/app.appcache">
 <head>
   <meta charset="utf-8">
   <title>UniPad</title>
@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="UniPad">
   <meta name="format-detection" content="telephone=no">
   <link rel="apple-touch-icon-precomposed" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/css/unipad.css?v=1.1">
+  <link rel="stylesheet" href="/css/unipad.css?v=1.2">
 </head>
 <body>
   <div id="app-shell">
@@ -318,9 +318,24 @@
         </div>
       </div>
     </div>
+    <!-- FULLSCREEN SERVER OFFLINE WARNING OVERLAY -->
+    <div id="offline-overlay" class="offline-overlay ctrl-hidden">
+      <div class="offline-table">
+        <div class="offline-cell">
+          <div class="card offline-card">
+            <div class="offline-clock" id="offline-clock">--:--:--</div>
+            <img class="offline-icon" src="/assets/icons/offline.png" alt="Warning">
+            <div class="offline-title" id="offline-title">Server Connection Interrupted</div>
+            <div class="offline-desc" id="offline-desc">Cameras, weather, and radio are currently unreachable. Please notify your network administrator.</div>
+            <div class="offline-status" id="offline-status-msg">Checking connection automatically every 5 seconds...</div>
+            <button type="button" class="btn btn-primary offline-retry-btn" id="btn-offline-retry"><img class="btn-icon" src="/assets/icons/refresh-white.png" alt=""><span id="lbl-offline-retry">Try Again</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <script src="/js/i18n.js?v=1.1"></script>
-  <script src="/js/app.js?v=1.1"></script>
+  <script src="/js/i18n.js?v=1.2"></script>
+  <script src="/js/app.js?v=1.2"></script>
 </body>
 </html>

@@ -54,7 +54,10 @@
     radioStations: [],
     activeRadioId: null,
     radioStateKey: "radio_ready",
-    radioBound: false
+    radioBound: false,
+    serverOffline: false,
+    healthFailures: 0,
+    healthTimerId: null
   };
 
   function tr(key) {
@@ -305,6 +308,10 @@
     setText("help-g-cam", tr("help_g_cam"));
     setText("help-g-weather", tr("help_g_weather"));
     setText("help-g-radio", tr("help_g_radio"));
+    setText("offline-title", tr("offline_title"));
+    setText("offline-desc", tr("offline_desc"));
+    setText("offline-status-msg", tr("offline_status_auto"));
+    setText("lbl-offline-retry", tr("offline_retry"));
 
     var enBtn = byId("btn-lang-en");
     var slBtn = byId("btn-lang-sl");
@@ -2218,6 +2225,100 @@
     startDashboardLiveLoops();
   }
 
+  function showOfflineOverlay(statusText) {
+    var ov = byId("offline-overlay");
+    if (!ov) {
+      return;
+    }
+    state.serverOffline = true;
+    stopDashboardLiveLoops();
+    stopStreamPollTimer();
+    stopFallbackSnapshotLoop();
+    if (statusText) {
+      setText("offline-status-msg", statusText);
+    }
+    removeClass(ov, "ctrl-hidden");
+    scheduleHealthCheck(5000);
+  }
+
+  function hideOfflineOverlay() {
+    var wasOffline = state.serverOffline;
+    state.serverOffline = false;
+    state.healthFailures = 0;
+    addClass(byId("offline-overlay"), "ctrl-hidden");
+    scheduleHealthCheck(10000);
+    if (wasOffline) {
+      loadHelpHealth(false);
+      if (state.weatherEnabled) {
+        loadWeatherData(false);
+      }
+      if (state.radioEnabled) {
+        loadRadioStations();
+      }
+      if (state.activeView === "dashboard") {
+        loadDashboardData(false);
+      } else if (state.activeView === "camera" && state.selectedCameraId) {
+        startLiveStreamForSelected();
+      }
+    }
+  }
+
+  function scheduleHealthCheck(delayMs) {
+    if (state.healthTimerId !== null) {
+      window.clearTimeout(state.healthTimerId);
+      state.healthTimerId = null;
+    }
+    state.healthTimerId = window.setTimeout(function () {
+      checkServerHealth(false);
+    }, delayMs);
+  }
+
+  function checkServerHealth(manualRetry) {
+    if (manualRetry) {
+      setText("offline-status-msg", tr("offline_status_checking"));
+    }
+    xhrRequestJson(
+      "GET",
+      "/api/health",
+      function () {
+        hideOfflineOverlay();
+      },
+      function () {
+        state.healthFailures += 1;
+        if (manualRetry || state.serverOffline || state.healthFailures >= 2 || state.cameras.length === 0) {
+          showOfflineOverlay(tr("offline_status_auto"));
+        } else {
+          scheduleHealthCheck(5000);
+        }
+      },
+      4500
+    );
+  }
+
+  function bindAppCacheAutoUpdate() {
+    if (!window.applicationCache) {
+      return;
+    }
+    try {
+      window.applicationCache.addEventListener(
+        "updateready",
+        function () {
+          try {
+            if (window.applicationCache.status === window.applicationCache.UPDATEREADY) {
+              window.applicationCache.swapCache();
+              window.location.reload();
+            }
+          } catch (e) {
+            // Ignore swap errors
+          }
+        },
+        false
+      );
+    } catch (e2) {
+      // Ignore AppCache listener errors
+    }
+  }
+
   function loadDashboardData(forceRefresh) {
     var method = forceRefresh ? "POST" : "GET";
     var url = forceRefresh ? "/api/cameras/refresh" : "/api/cameras";
@@ -2238,6 +2339,7 @@
         if (state.activeView === "dashboard") {
           renderDashboardCameras();
         }
+        checkServerHealth(false);
       }
     );
   }
@@ -2271,6 +2373,7 @@
     setText("help-clock", hours + ":" + mins);
     setText("dash-clock-time", hours + ":" + mins + ":" + secs);
     setText("dash-clock-date", fullDate);
+    setText("offline-clock", hours + ":" + mins + ":" + secs);
   }
 
   function bindEvents() {
@@ -2325,6 +2428,7 @@
     bindFastTap(byId("btn-help-dashboard"), function () { switchView("dashboard"); });
     bindFastTap(byId("btn-lang-en"), function () { setLanguage("en", true); });
     bindFastTap(byId("btn-lang-sl"), function () { setLanguage("sl", true); });
+    bindFastTap(byId("btn-offline-retry"), function () { checkServerHealth(true); });
 
     var buttons = document.getElementsByTagName("button");
     var i;
@@ -2360,10 +2464,12 @@
 
   function init() {
     detectStandaloneLayout();
+    bindAppCacheAutoUpdate();
     bindEvents();
     applyLanguageStrings();
     loadHelpHealth(true);
     loadDashboardData(false);
+    scheduleHealthCheck(8000);
     window.setInterval(updateClock, 1000);
     window.setInterval(function () {
       loadWeatherData(false);

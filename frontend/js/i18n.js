@@ -106,6 +106,11 @@
       ev_vehicle: "Vehicle",
       ev_animal: "Animal",
       ev_package: "Package",
+      offline_title: "Server Connection Interrupted",
+      offline_desc: "Cameras, weather, and radio are currently unreachable. Please notify your network administrator.",
+      offline_status_auto: "Server unreachable. Checking connection automatically every 5 seconds...",
+      offline_status_checking: "Checking server connection...",
+      offline_retry: "Try Again",
       days_short: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
       days_full: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
       months_full: [
@@ -213,6 +218,11 @@
       ev_vehicle: "Vozilo",
       ev_animal: "Žival",
       ev_package: "Paket",
+      offline_title: "Povezava s strežnikom je trenutno prekinjena",
+      offline_desc: "Kamere, vreme in radio trenutno niso dosegljivi. Prosimo, obvestite administratorja omrežja.",
+      offline_status_auto: "Strežnik ni dosegljiv. Samodejno preverjam povezavo vsakih 5 sekund...",
+      offline_status_checking: "Preverjam povezavo s strežnikom...",
+      offline_retry: "Poskusi znova",
       days_short: ["Ned", "Pon", "Tor", "Sre", "Čet", "Pet", "Sob"],
       days_full: ["Nedelja", "Ponedeljek", "Torek", "Sreda", "Četrtek", "Petek", "Sobota"],
       months_full: [
