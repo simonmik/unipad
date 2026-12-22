@@ -258,17 +258,19 @@
     setText("dash-init-title", tr("connecting_cameras"));
     setText("dash-init-desc", tr("loading_cameras"));
     setText("history-jump-label", tr("jump_back"));
-    setText("btn-fs-live", tr("live"));
-    setText("btn-fs-refresh", tr("refresh"));
-    setText("btn-fs-dashboard", tr("overview"));
+    setText("lbl-fs-live", tr("live"));
+    setText("lbl-fs-refresh", tr("refresh"));
+    setText("lbl-fs-dashboard", tr("overview"));
     setText("weather-view-title", tr("weather"));
-    setText("btn-weather-search", tr("search"));
+    setText("lbl-search-title", tr("search_title"));
+    setText("lbl-search-sub", tr("search_sub"));
+    setText("lbl-weather-search", tr("search"));
     var sInp = byId("weather-search-input");
     if (sInp) {
       sInp.placeholder = tr("search_placeholder");
     }
-    setText("btn-weather-refresh", tr("refresh"));
-    setText("btn-weather-dashboard", tr("overview"));
+    setText("lbl-weather-refresh", tr("refresh"));
+    setText("lbl-weather-dashboard", tr("overview"));
     setText("lbl-feels", tr("feels_like"));
     setText("lbl-wind", tr("wind"));
     setText("lbl-hum", tr("humidity"));
@@ -276,14 +278,14 @@
     setText("w-daily-title", tr("forecast_5d"));
     setText("radar-card-title", tr("radar_title"));
     setText("radar-fs-title", tr("radar_fs_title"));
-    setText("btn-radar-fs-refresh", tr("refresh"));
+    setText("lbl-radar-fs-refresh", tr("refresh"));
     setText("btn-radar-fs-close", tr("close"));
     setText("radio-view-title", tr("radio_title"));
-    setText("btn-radio-dashboard", tr("overview"));
+    setText("lbl-radio-dashboard", tr("overview"));
     setText("btn-radio-stop", tr("stop"));
     setText("help-view-title", tr("help_title"));
-    setText("btn-help-refresh", tr("help_refresh"));
-    setText("btn-help-dashboard", tr("overview"));
+    setText("lbl-help-refresh", tr("help_refresh"));
+    setText("lbl-help-dashboard", tr("overview"));
     setText("help-status-heading", tr("help_status_heading"));
     setText("help-k-server", tr("help_server"));
     setText("help-k-backend", tr("help_backend"));
@@ -558,11 +560,9 @@
     }
     if (dashBtnRadio) {
       if (st) {
-        addClass(dashBtnRadio, "btn-primary");
-        removeClass(dashBtnRadio, "btn-secondary");
+        addClass(dashBtnRadio, "dash-action-btn-active");
       } else {
-        removeClass(dashBtnRadio, "btn-primary");
-        addClass(dashBtnRadio, "btn-secondary");
+        removeClass(dashBtnRadio, "dash-action-btn-active");
       }
     }
     renderRadioStationsGrid();
@@ -650,6 +650,18 @@
     }
   }
 
+  function stationMonogram(name) {
+    var clean = String(name || "FM").replace(/[^A-Za-z0-9 ]/g, "").replace(/^\s+|\s+$/g, "");
+    var parts = clean ? clean.split(/\s+/) : [];
+    if (parts.length >= 2) {
+      return (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase();
+    }
+    if (parts.length === 1 && parts[0].length >= 2) {
+      return parts[0].substring(0, 2).toUpperCase();
+    }
+    return "FM";
+  }
+
   function renderRadioStationsGrid() {
     var grid = byId("radio-stations-grid");
     if (!grid) {
@@ -667,6 +679,22 @@
           ((idx + 1) % 3 === 0 ? " radio-station-last" : "") +
           (isActive ? " radio-station-active" : "");
 
+        var tbl = document.createElement("span");
+        tbl.className = "radio-st-table";
+
+        var logoCell = document.createElement("span");
+        logoCell.className = "radio-st-logo-cell";
+        var mono = document.createElement("span");
+        mono.className = "radio-st-monogram radio-pal-" + (idx % 6);
+        var monoTxt = document.createElement("span");
+        monoTxt.className = "radio-st-mono-text";
+        monoTxt.appendChild(document.createTextNode(stationMonogram(st.name)));
+        mono.appendChild(monoTxt);
+        logoCell.appendChild(mono);
+
+        var infoCell = document.createElement("span");
+        infoCell.className = "radio-st-info-cell";
+
         var nm = document.createElement("span");
         nm.className = "radio-st-name";
         nm.appendChild(document.createTextNode(st.name));
@@ -677,11 +705,15 @@
 
         var badge = document.createElement("span");
         badge.className = "radio-st-badge";
-        badge.appendChild(document.createTextNode(isActive ? tr("radio_playing_badge") : tr("radio_play_badge")));
+        badge.appendChild(document.createTextNode(isActive ? "■ " + tr("stop") : "▶ " + tr("radio_play_badge")));
 
-        card.appendChild(nm);
-        card.appendChild(sub);
-        card.appendChild(badge);
+        infoCell.appendChild(nm);
+        infoCell.appendChild(sub);
+        infoCell.appendChild(badge);
+        tbl.appendChild(logoCell);
+        tbl.appendChild(infoCell);
+        card.appendChild(tbl);
+
         bindFastTap(card, function () {
           playRadioStation(st.id);
         });
@@ -715,7 +747,7 @@
   function weatherIconPath(iconKey) {
     var allowed = { sun: 1, partly: 1, cloud: 1, fog: 1, rain: 1, snow: 1, storm: 1 };
     var key = allowed[iconKey] ? iconKey : "cloud";
-    return "/assets/weather/" + key + ".png";
+    return "/assets/weather/" + key + ".png?v=1.1";
   }
 
   function updateDashboardWeatherPill() {
@@ -724,27 +756,55 @@
       return;
     }
     strip.innerHTML = "";
-    if (!state.weatherData || !state.weatherData.locations || !state.weatherData.locations.length) {
-      strip.appendChild(document.createTextNode(tr("weather")));
-      return;
-    }
-    var limit = state.weatherData.locations.length > 2 ? 2 : state.weatherData.locations.length;
-    var i;
-    for (i = 0; i < limit; i += 1) {
-      var loc = state.weatherData.locations[i];
-      if (i > 0) {
-        var sep = document.createElement("span");
-        sep.className = "dash-w-sep";
-        sep.appendChild(document.createTextNode("·"));
-        strip.appendChild(sep);
+
+    var loc = null;
+    if (state.selectedLocationId === "custom" && state.customWeatherLocation) {
+      loc = state.customWeatherLocation;
+    } else if (state.weatherData && state.weatherData.locations && state.weatherData.locations.length) {
+      var i;
+      loc = state.weatherData.locations[0];
+      for (i = 0; i < state.weatherData.locations.length; i += 1) {
+        if (state.weatherData.locations[i].id === state.selectedLocationId) {
+          loc = state.weatherData.locations[i];
+          break;
+        }
       }
-      var ic = document.createElement("img");
-      ic.className = "dash-w-icon";
-      ic.src = weatherIconPath(loc.icon);
-      ic.alt = loc.condition;
-      strip.appendChild(ic);
-      strip.appendChild(document.createTextNode(loc.short_name + " " + Math.round(loc.temp_c) + "°C"));
     }
+
+    var iconCell = document.createElement("span");
+    iconCell.className = "dash-wc-icon-cell";
+    var ic = document.createElement("img");
+    ic.className = "dash-wc-icon";
+    ic.src = weatherIconPath(loc ? loc.icon : "cloud");
+    ic.alt = loc ? loc.condition : tr("weather");
+    iconCell.appendChild(ic);
+
+    var textCell = document.createElement("span");
+    textCell.className = "dash-wc-text-cell";
+    var lbl = document.createElement("span");
+    lbl.className = "dash-wc-label";
+    var placeTitle = tr("current_weather");
+    if (loc) {
+      placeTitle = tr("current_weather") + " · " + (loc.short_name || loc.name);
+    }
+    lbl.appendChild(document.createTextNode(placeTitle));
+    var cond = document.createElement("span");
+    cond.className = "dash-wc-cond";
+    cond.appendChild(document.createTextNode(loc ? loc.condition : tr("loading")));
+    textCell.appendChild(lbl);
+    textCell.appendChild(document.createElement("br"));
+    textCell.appendChild(cond);
+
+    var tempCell = document.createElement("span");
+    tempCell.className = "dash-wc-temp-cell";
+    var tempEl = document.createElement("span");
+    tempEl.className = "dash-wc-temp";
+    tempEl.appendChild(document.createTextNode(loc ? Math.round(loc.temp_c) + "°C" : "--°C"));
+    tempCell.appendChild(tempEl);
+
+    strip.appendChild(iconCell);
+    strip.appendChild(textCell);
+    strip.appendChild(tempCell);
   }
 
   function setWeatherSearchMsg(msgText) {
@@ -1259,6 +1319,8 @@
 
   function renderFullscreenCameraButtons() {
     var fsDock = byId("fs-camera-buttons");
+    var camObj = findCameraById(state.selectedCameraId);
+    setText("stage-cam-title", camObj ? camObj.name : "Camera");
     if (!fsDock) {
       return;
     }
@@ -1269,6 +1331,11 @@
         var b = document.createElement("button");
         b.type = "button";
         b.className = "fs-cam-btn" + (cam.id === state.selectedCameraId ? " fs-cam-btn-active" : "");
+        var ic = document.createElement("img");
+        ic.className = "btn-icon";
+        ic.src = "/assets/icons/camera.png";
+        ic.alt = "";
+        b.appendChild(ic);
         b.appendChild(document.createTextNode(cam.name));
         bindFastTap(b, function () {
           if (state.historyOpen) {
@@ -1529,6 +1596,23 @@
     );
   }
 
+  function eventBadgeClass(ev) {
+    var raw = ev.smart_types && ev.smart_types.length > 0 ? String(ev.smart_types[0] || "").toLowerCase() : "motion";
+    if (raw === "person") {
+      return "event-pill event-pill-person";
+    }
+    if (raw === "animal") {
+      return "event-pill event-pill-animal";
+    }
+    if (raw === "vehicle") {
+      return "event-pill event-pill-vehicle";
+    }
+    if (raw === "package") {
+      return "event-pill event-pill-package";
+    }
+    return "event-pill event-pill-motion";
+  }
+
   function renderHistoryEvents(events) {
     var grid = byId("history-events-grid");
     if (!grid) {
@@ -1558,6 +1642,10 @@
           im.src = "/api/cameras/events/thumbnail/" + encodeURIComponent(ev.thumbnail_id);
           tb.appendChild(im);
         }
+        var playDot = document.createElement("span");
+        playDot.className = "event-play-dot";
+        playDot.appendChild(document.createTextNode("▶"));
+        tb.appendChild(playDot);
         card.appendChild(tb);
 
         var meta = document.createElement("span");
@@ -1565,11 +1653,14 @@
         var tm = document.createElement("span");
         tm.className = "event-time";
         tm.appendChild(document.createTextNode(ev.time_label));
-        var lb = document.createElement("span");
-        lb.className = "event-label";
-        lb.appendChild(document.createTextNode(formatEventLabel(ev)));
+        var badgeCell = document.createElement("span");
+        badgeCell.className = "event-badge-cell";
+        var pill = document.createElement("span");
+        pill.className = eventBadgeClass(ev);
+        pill.appendChild(document.createTextNode(formatEventLabel(ev)));
+        badgeCell.appendChild(pill);
         meta.appendChild(tm);
-        meta.appendChild(lb);
+        meta.appendChild(badgeCell);
         card.appendChild(meta);
 
         bindFastTap(card, function () {
@@ -1946,6 +2037,26 @@
     switchView("camera");
   }
 
+  function makeDashActionCell(iconPath, labelText, btnId, extraClass, onTap) {
+    var cell = document.createElement("div");
+    cell.className = "dash-action-cell" + (extraClass ? " " + extraClass : "");
+    var btn = document.createElement("button");
+    btn.type = "button";
+    if (btnId) {
+      btn.id = btnId;
+    }
+    btn.className = "dash-action-btn" + (btnId === "btn-dash-radio" && state.activeRadioId ? " dash-action-btn-active" : "");
+    var ic = document.createElement("img");
+    ic.className = "dash-act-icon";
+    ic.src = iconPath;
+    ic.alt = "";
+    btn.appendChild(ic);
+    btn.appendChild(document.createTextNode(labelText));
+    bindFastTap(btn, onTap);
+    cell.appendChild(btn);
+    return cell;
+  }
+
   function buildDashboardClockCard() {
     var card = document.createElement("div");
     card.className = "card dash-clock-card";
@@ -1965,16 +2076,13 @@
     inner.appendChild(dt);
 
     if (state.weatherEnabled) {
-      var wWrap = document.createElement("div");
-      var wStrip = document.createElement("span");
-      wStrip.id = "dash-weather-strip";
-      wStrip.className = "dash-weather-strip";
-      wStrip.appendChild(document.createTextNode(tr("weather")));
-      bindFastTap(wStrip, function () {
+      var wCard = document.createElement("div");
+      wCard.id = "dash-weather-strip";
+      wCard.className = "dash-weather-card";
+      bindFastTap(wCard, function () {
         switchView("weather");
       });
-      wWrap.appendChild(wStrip);
-      inner.appendChild(wWrap);
+      inner.appendChild(wCard);
     }
 
     var rWrap = document.createElement("div");
@@ -1998,48 +2106,39 @@
 
     var act = document.createElement("div");
     act.className = "dash-tile-actions";
+    var actionCount = 0;
 
     if (state.weatherEnabled) {
-      var btnWeather = document.createElement("button");
-      btnWeather.type = "button";
-      btnWeather.className = "btn btn-secondary btn-compact";
-      btnWeather.appendChild(document.createTextNode(tr("weather")));
-      bindFastTap(btnWeather, function () {
-        switchView("weather");
-      });
-      act.appendChild(btnWeather);
+      act.appendChild(
+        makeDashActionCell("/assets/icons/weather.png", tr("weather"), null, actionCount === 0 ? "dash-action-cell-first" : "", function () {
+          switchView("weather");
+        })
+      );
+      actionCount += 1;
     }
 
     if (state.radioEnabled) {
-      var btnRadio = document.createElement("button");
-      btnRadio.id = "btn-dash-radio";
-      btnRadio.type = "button";
-      btnRadio.className = "btn btn-compact " + (state.activeRadioId ? "btn-primary" : "btn-secondary");
-      btnRadio.appendChild(document.createTextNode(tr("radio")));
-      bindFastTap(btnRadio, function () {
-        switchView("radio");
-      });
-      act.appendChild(btnRadio);
+      act.appendChild(
+        makeDashActionCell("/assets/icons/radio.png", tr("radio"), "btn-dash-radio", actionCount === 0 ? "dash-action-cell-first" : "", function () {
+          switchView("radio");
+        })
+      );
+      actionCount += 1;
     }
 
-    var btnRef = document.createElement("button");
-    btnRef.type = "button";
-    btnRef.className = "btn btn-secondary btn-compact";
-    btnRef.appendChild(document.createTextNode(tr("refresh")));
-    bindFastTap(btnRef, function () {
-      loadDashboardData(true);
-      loadWeatherData(true);
-    });
-    act.appendChild(btnRef);
+    act.appendChild(
+      makeDashActionCell("/assets/icons/refresh.png", tr("refresh"), null, actionCount === 0 ? "dash-action-cell-first" : "", function () {
+        loadDashboardData(true);
+        loadWeatherData(true);
+      })
+    );
+    actionCount += 1;
 
-    var btnHelp = document.createElement("button");
-    btnHelp.type = "button";
-    btnHelp.className = "btn btn-secondary btn-compact btn-help-icon";
-    btnHelp.appendChild(document.createTextNode("?"));
-    bindFastTap(btnHelp, function () {
-      switchView("help");
-    });
-    act.appendChild(btnHelp);
+    act.appendChild(
+      makeDashActionCell("/assets/icons/help.png", "?", null, "dash-action-cell-last", function () {
+        switchView("help");
+      })
+    );
 
     inner.appendChild(act);
     card.appendChild(inner);
@@ -2062,21 +2161,18 @@
     thumbCell.appendChild(img);
     thumbBox.appendChild(thumbCell);
 
-    var cap = document.createElement("span");
-    cap.className = "dash-cam-caption";
-    var left = document.createElement("span");
-    left.className = "dash-cam-cap-left";
+    var pill = document.createElement("span");
+    pill.className = "dash-cam-pill";
     var dot = document.createElement("span");
     dot.className = "cam-dot " + (cam.is_online ? "cam-dot-online" : "cam-dot-offline");
     var nm = document.createElement("span");
     nm.className = "dash-cam-name";
     nm.appendChild(document.createTextNode(cam.name));
-    left.appendChild(dot);
-    left.appendChild(nm);
-    cap.appendChild(left);
+    pill.appendChild(dot);
+    pill.appendChild(nm);
+    thumbBox.appendChild(pill);
 
     cardBtn.appendChild(thumbBox);
-    cardBtn.appendChild(cap);
     bindFastTap(cardBtn, function () {
       openCameraFullscreen(cam.id);
     });

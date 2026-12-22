@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="UniPad">
   <meta name="format-detection" content="telephone=no">
   <link rel="apple-touch-icon-precomposed" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/css/unipad.css?v=1.0">
+  <link rel="stylesheet" href="/css/unipad.css?v=1.1">
 </head>
 <body>
   <div id="app-shell">
@@ -29,11 +29,13 @@
         </div>
       </div>
 
-      <!-- VIEW 2: FULLSCREEN CAMERA VIEW -->
+      <!-- VIEW 2: FULLSCREEN CAMERA & HISTORY VIEW -->
       <div class="view-panel" id="view-camera">
         <div class="cam-stage-card">
           <div class="cam-stage-header">
             <div class="cam-stage-left-cell">
+              <img class="hdr-icon" src="/assets/icons/camera.png" alt="">
+              <span class="cam-stage-title" id="stage-cam-title">Camera</span>
               <span class="playback-pill ctrl-hidden" id="stage-playback-pill">PLAYBACK</span>
               <button type="button" class="zoom-reset-btn ctrl-hidden" id="btn-zoom-reset">1.0&times; &middot; Reset</button>
             </div>
@@ -56,12 +58,12 @@
             <div id="cam-history-panel" class="history-panel ctrl-hidden">
               <div class="history-jump-bar">
                 <span class="history-jump-label" id="history-jump-label">Jump back:</span>
-                <button type="button" class="jump-btn" data-jump-min="5">&minus;5m</button>
-                <button type="button" class="jump-btn" data-jump-min="15">&minus;15m</button>
-                <button type="button" class="jump-btn" data-jump-min="30">&minus;30m</button>
-                <button type="button" class="jump-btn" data-jump-min="60">&minus;1h</button>
-                <button type="button" class="jump-btn" data-jump-min="180">&minus;3h</button>
-                <button type="button" class="jump-btn" data-jump-min="360">&minus;6h</button>
+                <button type="button" class="jump-btn" data-jump-min="5"><img class="jump-icon" src="/assets/icons/clock.png" alt="">&minus;5m</button>
+                <button type="button" class="jump-btn" data-jump-min="15"><img class="jump-icon" src="/assets/icons/clock.png" alt="">&minus;15m</button>
+                <button type="button" class="jump-btn" data-jump-min="30"><img class="jump-icon" src="/assets/icons/clock.png" alt="">&minus;30m</button>
+                <button type="button" class="jump-btn" data-jump-min="60"><img class="jump-icon" src="/assets/icons/clock.png" alt="">&minus;1h</button>
+                <button type="button" class="jump-btn" data-jump-min="180"><img class="jump-icon" src="/assets/icons/clock.png" alt="">&minus;3h</button>
+                <button type="button" class="jump-btn" data-jump-min="360"><img class="jump-icon" src="/assets/icons/clock.png" alt="">&minus;6h</button>
               </div>
               <div class="history-status" id="history-status-msg">Loading recent events...</div>
               <div class="history-events-grid" id="history-events-grid"></div>
@@ -79,9 +81,9 @@
             </div>
             <div class="cam-controls-right">
               <button type="button" class="btn btn-secondary btn-compact" id="btn-fs-history">History</button>
-              <button type="button" class="btn btn-primary btn-compact ctrl-hidden" id="btn-fs-live">Live</button>
-              <button type="button" class="btn btn-secondary btn-compact" id="btn-fs-refresh">Refresh</button>
-              <button type="button" class="btn btn-primary btn-compact" id="btn-fs-dashboard">Dashboard</button>
+              <button type="button" class="btn btn-primary btn-compact ctrl-hidden" id="btn-fs-live"><img class="btn-icon" src="/assets/icons/live.png" alt=""><span id="lbl-fs-live">Live</span></button>
+              <button type="button" class="btn btn-secondary btn-compact" id="btn-fs-refresh"><img class="btn-icon" src="/assets/icons/refresh-white.png" alt=""><span id="lbl-fs-refresh">Refresh</span></button>
+              <button type="button" class="btn btn-primary btn-compact" id="btn-fs-dashboard"><img class="btn-icon" src="/assets/icons/grid.png" alt=""><span id="lbl-fs-dashboard">Dashboard</span></button>
             </div>
           </div>
         </div>
@@ -92,51 +94,54 @@
         <div class="subview-header">
           <div class="subview-header-left">
             <span class="subview-title" id="weather-view-title">Weather</span>
-            <span id="weather-loc-tabs"></span>
-            <form id="weather-search-form" class="weather-search-form">
-              <input type="text" id="weather-search-input" class="weather-search-input" placeholder="Search city..." maxlength="50" autocomplete="off" autocorrect="off">
-              <button type="submit" class="loc-tab-btn weather-search-btn" id="btn-weather-search">Search</button>
-            </form>
           </div>
           <div class="subview-header-right">
             <span class="subview-clock" id="weather-clock">--:--</span>
-            <button type="button" class="btn btn-secondary btn-compact" id="btn-weather-refresh">Refresh</button>
-            <button type="button" class="btn btn-primary btn-compact" id="btn-weather-dashboard">Dashboard</button>
+            <button type="button" class="btn btn-secondary btn-compact" id="btn-weather-refresh"><img class="btn-icon" src="/assets/icons/refresh-white.png" alt=""><span id="lbl-weather-refresh">Refresh</span></button>
+            <button type="button" class="btn btn-primary btn-compact" id="btn-weather-dashboard"><img class="btn-icon" src="/assets/icons/grid.png" alt=""><span id="lbl-weather-dashboard">Dashboard</span></button>
           </div>
         </div>
-
-        <div id="weather-search-msg" class="weather-search-msg ctrl-hidden"></div>
 
         <div class="weather-layout">
           <div class="weather-col-left">
             <div class="card weather-now-card">
-              <div class="weather-now-top">
-                <div class="weather-now-left">
-                  <div class="weather-loc-name" id="w-loc-name">--</div>
-                  <div class="weather-loc-elev" id="w-loc-elev"></div>
-                  <div class="weather-cond-text" id="w-cond">Loading...</div>
+              <div class="weather-now-head">
+                <div class="weather-loc-name" id="w-loc-name">--</div>
+                <div class="weather-loc-elev" id="w-loc-elev"></div>
+              </div>
+              <div class="weather-now-hero">
+                <div class="weather-hero-icon-cell">
+                  <img id="w-main-icon" class="weather-icon-lg" src="/assets/weather/cloud.png?v=1.1" alt="Weather">
                 </div>
-                <div class="weather-now-right">
-                  <img id="w-main-icon" class="weather-icon-lg" src="/assets/weather/cloud.png" alt="Weather">
-                  <span class="weather-temp-big" id="w-temp">--&deg;</span>
+                <div class="weather-hero-temp-cell">
+                  <div class="weather-temp-big" id="w-temp">--&deg;</div>
+                  <div class="weather-cond-text" id="w-cond">Loading...</div>
                 </div>
               </div>
               <div class="weather-stats-row">
-                <div class="weather-stat-cell">
-                  <div class="weather-stat-lbl" id="lbl-feels">Feels like</div>
-                  <div class="weather-stat-val" id="w-feels">--&deg;</div>
+                <div class="weather-stat-wrap">
+                  <div class="weather-stat-box">
+                    <div class="weather-stat-lbl" id="lbl-feels">Feels like</div>
+                    <div class="weather-stat-val" id="w-feels">--&deg;</div>
+                  </div>
                 </div>
-                <div class="weather-stat-cell">
-                  <div class="weather-stat-lbl" id="lbl-wind">Wind</div>
-                  <div class="weather-stat-val" id="w-wind">-- km/h</div>
+                <div class="weather-stat-wrap">
+                  <div class="weather-stat-box">
+                    <div class="weather-stat-lbl" id="lbl-wind">Wind</div>
+                    <div class="weather-stat-val" id="w-wind">-- km/h</div>
+                  </div>
                 </div>
-                <div class="weather-stat-cell">
-                  <div class="weather-stat-lbl" id="lbl-hum">Humidity</div>
-                  <div class="weather-stat-val" id="w-hum">--%</div>
+                <div class="weather-stat-wrap">
+                  <div class="weather-stat-box">
+                    <div class="weather-stat-lbl" id="lbl-hum">Humidity</div>
+                    <div class="weather-stat-val" id="w-hum">--%</div>
+                  </div>
                 </div>
-                <div class="weather-stat-cell">
-                  <div class="weather-stat-lbl" id="lbl-prec">Precip.</div>
-                  <div class="weather-stat-val" id="w-prec">-- mm</div>
+                <div class="weather-stat-wrap weather-stat-wrap-last">
+                  <div class="weather-stat-box">
+                    <div class="weather-stat-lbl" id="lbl-prec">Precip.</div>
+                    <div class="weather-stat-val" id="w-prec">-- mm</div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -163,7 +168,24 @@
               </div>
             </div>
 
-            <div class="weather-compare-row" id="w-compare-row"></div>
+            <div class="card weather-search-card">
+              <div class="weather-search-heading">
+                <img class="search-heading-icon" src="/assets/icons/search.png" alt=""><span id="lbl-search-title">Search Location</span>
+              </div>
+              <div class="weather-search-sub" id="lbl-search-sub">Find any city</div>
+              <form id="weather-search-form" class="weather-search-form-card">
+                <div class="weather-search-row">
+                  <div class="weather-search-input-cell">
+                    <input type="text" id="weather-search-input" class="weather-search-input" placeholder="Search city..." maxlength="50" autocomplete="off" autocorrect="off">
+                  </div>
+                  <div class="weather-search-btn-cell">
+                    <button type="submit" class="btn btn-primary weather-search-submit" id="btn-weather-search"><img class="btn-icon" src="/assets/icons/search.png" alt=""><span id="lbl-weather-search">Search</span></button>
+                  </div>
+                </div>
+              </form>
+              <div id="weather-search-msg" class="weather-search-msg ctrl-hidden"></div>
+              <div class="weather-preset-row" id="weather-loc-tabs"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -176,7 +198,7 @@
           </div>
           <div class="radar-fs-header-right">
             <span class="subview-clock" id="radar-fs-clock">--:--</span>
-            <button type="button" class="btn btn-secondary btn-compact" id="btn-radar-fs-refresh">Refresh</button>
+            <button type="button" class="btn btn-secondary btn-compact" id="btn-radar-fs-refresh"><img class="btn-icon" src="/assets/icons/refresh-white.png" alt=""><span id="lbl-radar-fs-refresh">Refresh</span></button>
             <button type="button" class="btn btn-primary btn-compact" id="btn-radar-fs-close">Close</button>
           </div>
         </div>
@@ -191,11 +213,12 @@
       <div class="view-panel" id="view-radio">
         <div class="subview-header">
           <div class="subview-header-left">
+            <img class="hdr-icon" src="/assets/icons/radio.png" alt="">
             <span class="subview-title" id="radio-view-title">Internet Radio</span>
           </div>
           <div class="subview-header-right">
             <span class="subview-clock" id="radio-clock">--:--</span>
-            <button type="button" class="btn btn-primary btn-compact" id="btn-radio-dashboard">Dashboard</button>
+            <button type="button" class="btn btn-primary btn-compact" id="btn-radio-dashboard"><img class="btn-icon" src="/assets/icons/grid.png" alt=""><span id="lbl-radio-dashboard">Dashboard</span></button>
           </div>
         </div>
 
@@ -219,12 +242,13 @@
       <div class="view-panel" id="view-help">
         <div class="subview-header">
           <div class="subview-header-left">
+            <img class="hdr-icon" src="/assets/icons/help.png" alt="">
             <span class="subview-title" id="help-view-title">UniPad &middot; Help &amp; System Status</span>
           </div>
           <div class="subview-header-right">
             <span class="subview-clock" id="help-clock">--:--</span>
-            <button type="button" class="btn btn-secondary btn-compact" id="btn-help-refresh">Refresh Status</button>
-            <button type="button" class="btn btn-primary btn-compact" id="btn-help-dashboard">Dashboard</button>
+            <button type="button" class="btn btn-secondary btn-compact" id="btn-help-refresh"><img class="btn-icon" src="/assets/icons/refresh-white.png" alt=""><span id="lbl-help-refresh">Refresh Status</span></button>
+            <button type="button" class="btn btn-primary btn-compact" id="btn-help-dashboard"><img class="btn-icon" src="/assets/icons/grid.png" alt=""><span id="lbl-help-dashboard">Dashboard</span></button>
           </div>
         </div>
 
@@ -296,7 +320,7 @@
     </div>
   </div>
 
-  <script src="/js/i18n.js?v=1.0"></script>
-  <script src="/js/app.js?v=1.0"></script>
+  <script src="/js/i18n.js?v=1.1"></script>
+  <script src="/js/app.js?v=1.1"></script>
 </body>
 </html>
